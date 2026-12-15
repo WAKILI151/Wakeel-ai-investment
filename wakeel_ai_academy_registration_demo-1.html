@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wakeel AI Academy | Registration</title>
+<style>
+:root{--navy:#101b3d;--blue:#3157d5;--gold:#f3b943;--ink:#172033;--muted:#65718a;--bg:#f4f7fc;--white:#fff;--green:#168653;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#101b3d,#263f91);color:white;padding:24px 6%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800;letter-spacing:.4px}.brand span{color:var(--gold)}nav{display:flex;gap:10px;flex-wrap:wrap}
+button,.btn{border:0;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer}
+nav button{background:transparent;color:white;border:1px solid #ffffff55}.primary{background:var(--blue);color:white}.gold{background:var(--gold);color:#251b08}.light{background:#e9eefc;color:var(--navy)}
+.hero{padding:54px 6%;background:linear-gradient(120deg,#182957,#3157d5);color:white}
+.hero h1{font-size:clamp(30px,5vw,48px);max-width:750px;margin:0 0 14px}.hero p{font-size:17px;line-height:1.6;max-width:720px;color:#e3e9ff}
+.wrap{max-width:1100px;margin:28px auto;padding:0 18px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+.card{background:white;border-radius:15px;padding:24px;box-shadow:0 8px 28px #1b2a4b12;margin-bottom:20px}
+h2{margin:0 0 16px;color:var(--navy)}h3{margin:0 0 8px}label{display:block;font-weight:700;font-size:14px;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd4e3;border-radius:8px;font:inherit;background:white}
+input[type=file]{padding:9px}small,.muted{color:var(--muted);line-height:1.5}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.course{border:1px solid #e0e6f0;padding:13px;border-radius:10px;margin:9px 0;display:flex;justify-content:space-between;gap:10px}
+.price{font-weight:800;color:var(--blue);white-space:nowrap}.notice{background:#fff7e5;border-left:4px solid var(--gold);padding:12px;border-radius:7px;line-height:1.5}
+.paybox{background:#f3f6ff;border-radius:10px;padding:14px;margin:12px 0;line-height:1.8}
+.hidden{display:none!important}.status{padding:8px 11px;border-radius:20px;font-size:12px;font-weight:700;background:#fff1d6;color:#8a5700}
+.success{color:var(--green);font-weight:700}.error{color:var(--red);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid #e6eaf1;vertical-align:top}th{background:#f3f6fc}
+.tablewrap{overflow-x:auto}.admin-actions{display:flex;gap:7px;flex-wrap:wrap}.admin-actions button{padding:7px 10px;font-size:12px}
+footer{text-align:center;padding:28px;color:var(--muted)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}header{align-items:flex-start}.hero{padding:40px 6%}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">WAKEEL <span>AI ACADEMY</span></div>
+  <nav><button onclick="showSection('register')">Register</button><button onclick="showSection('courses')">Courses</button><button onclick="showSection('admin')">Admin</button></nav>
+</header>
+<section class="hero">
+  <h1>Learn AI Skills. Build Your Future.</h1>
+  <p>Practical online training in AI video creation, website development, animation, research and digital creativity. Register for a course and submit your payment details for approval.</p>
+  <button class="gold" onclick="showSection('register')">Register Now</button>
+</section>
+
+<main class="wrap">
+<section id="register" class="grid">
+  <div class="card">
+    <h2>Student Registration</h2>
+    <p class="muted">Complete the form carefully. Your registration will remain pending until an administrator verifies your payment.</p>
+    <form id="registrationForm">
+      <label>Full name *</label><input name="name" required maxlength="100" placeholder="Enter your full name">
+      <div class="row">
+        <div><label>Phone / WhatsApp *</label><input name="phone" required type="tel" placeholder="e.g. 08012345678"></div>
+        <div><label>Email address</label><input name="email" type="email" placeholder="name@gmail.com"></div>
+      </div>
+      <label>Choose a course *</label>
+      <select name="course" id="courseSelect" required onchange="updateFee()">
+        <option value="">Select a course</option>
+      </select>
+      <label>Course fee</label><input id="feeDisplay" readonly placeholder="Select a course">
+      <h3 style="margin-top:22px">Payment information</h3>
+      <div class="paybox">
+        <b>OPay</b><br>Account number: <b>09023495261</b><br>Account name: <b>Khuzaifa Umar Wakili</b>
+      </div>
+      <div class="paybox">
+        <b>Bank transfer</b><br>Bank: <b>Stanbic IBTC</b><br>Account number: <b>0032697648</b><br>Account name: <b>Khuzaifa Umar Wakili</b>
+      </div>
+      <label>Payment method used *</label>
+      <select name="paymentMethod" required><option value="">Choose payment method</option><option>OPay</option><option>Stanbic IBTC bank transfer</option></select>
+      <div class="row">
+        <div><label>Payment sender name *</label><input name="sender" required placeholder="Name used for transfer"></div>
+        <div><label>Payment reference / transaction ID</label><input name="reference" placeholder="If available"></div>
+      </div>
+      <label>Upload payment receipt (optional in this demo)</label><input name="receipt" type="file" accept="image/*,.pdf">
+      <small>Demo note: the receipt file is not uploaded to a secure server. Send it to the academy administrator through your agreed channel.</small>
+      <label>Create a password *</label><input name="password" type="password" minlength="6" required placeholder="At least 6 characters">
+      <p class="notice">Submitting this form does not mean payment has been approved. Do not share your password or bank PIN with anyone.</p>
+      <button class="primary" type="submit">Submit Registration</button>
+      <p id="formMessage" aria-live="polite"></p>
+    </form>
+  </div>
+  <aside>
+    <div class="card">
+      <h2>How registration works</h2>
+      <ol style="line-height:1.9;padding-left:20px">
+        <li>Choose your preferred course.</li><li>Pay the displayed course fee.</li><li>Submit your registration and payment reference.</li><li>Wait for an administrator to verify your payment.</li><li>Receive class access details after approval.</li>
+      </ol>
+      <div class="notice"><b>Important:</b> Confirm the account name and amount before transferring. The academy should issue a receipt for every confirmed payment.</div>
+    </div>
+    <div class="card">
+      <h2>Training format</h2>
+      <p>Recorded video lessons and live online classes.</p>
+      <p class="muted">Live-class dates, times and meeting links will be shared with approved students.</p>
+    </div>
+  </aside>
+</section>
+
+<section id="courses" class="card hidden">
+  <h2>Our Courses & Fees</h2>
+  <p class="muted">These are proposed starter prices. The academy administrator can change them before publishing the live website.</p>
+  <div id="courseList"></div>
+  <button class="primary" onclick="showSection('register')">Register for a Course</button>
+</section>
+
+<section id="admin" class="card hidden">
+  <h2>Administrator Area</h2>
+  <div id="adminLogin">
+    <p class="notice">This is a local demonstration dashboard. It is not protected for public hosting.</p>
+    <label>Demo admin password</label><input id="adminPassword" type="password" placeholder="Enter demo password">
+    <button class="primary" onclick="adminSignIn()">Open demo dashboard</button>
+    <p id="adminMessage" class="muted">Demo password: <b>WakeelDemo2026!</b></p>
+  </div>
+  <div id="adminPanel" class="hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <p class="muted">Registrations saved in this browser only.</p><button class="light" onclick="adminSignOut()">Log out</button>
+    </div>
+    <div class="tablewrap"><table><thead><tr><th>Student</th><th>Course</th><th>Fee</th><th>Payment</th><th>Status</th><th>Action</th></tr></thead><tbody id="studentRows"></tbody></table></div>
+    <h3 style="margin-top:24px">Edit course prices (demo only)</h3>
+    <div id="priceEditor"></div>
+    <button class="primary" onclick="savePrices()">Save course prices</button>
+    <button class="light" onclick="exportCSV()">Export student list (CSV)</button>
+    <button class="light" onclick="clearDemoData()">Clear demo registrations</button>
+  </div>
+</section>
+</main>
+<footer>© <span id="year"></span> Wakeel AI Academy. Learn, create and innovate.</footer>
+<script>
+const defaultCourses=[
+ {name:"AI Video Creation",fee:5000},
+ {name:"Website Development with AI",fee:7000},
+ {name:"Image-to-Video Animation",fee:5000},
+ {name:"AI Projects for Students",fee:5000},
+ {name:"AI Research",fee:5000},
+ {name:"School Website Development",fee:10000},
+ {name:"AI Graphic Design",fee:5000}
+];
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let courses=get("wakeel_courses",defaultCourses), students=get("wakeel_students",[]);
+const naira=n=>"₦"+Number(n).toLocaleString("en-NG");
+function persist(){localStorage.setItem("wakeel_courses",JSON.stringify(courses));localStorage.setItem("wakeel_students",JSON.stringify(students))}
+function showSection(id){["register","courses","admin"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));if(id==="courses")renderCourses();if(id==="admin")renderStudents();window.scrollTo({top:document.querySelector("main").offsetTop-10,behavior:"smooth"})}
+function renderCourses(){document.getElementById("courseList").innerHTML=courses.map(c=>`<div class="course"><span>${escapeHTML(c.name)}</span><span class="price">${naira(c.fee)}</span></div>`).join("")}
+function fillSelect(){document.getElementById("courseSelect").innerHTML='<option value="">Select a course</option>'+courses.map(c=>`<option value="${escapeHTML(c.name)}">${escapeHTML(c.name)}</option>`).join("")}
+function updateFee(){let c=courses.find(x=>x.name===document.getElementById("courseSelect").value);document.getElementById("feeDisplay").value=c?naira(c.fee):""}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.getElementById("registrationForm").addEventListener("submit",e=>{
+ e.preventDefault();let f=e.target, data=Object.fromEntries(new FormData(f).entries());let c=courses.find(x=>x.name===data.course);if(!c)return;
+ let record={id:"WAI-"+Date.now().toString().slice(-8),name:data.name,phone:data.phone,email:data.email,course:data.course,fee:c.fee,paymentMethod:data.paymentMethod,sender:data.sender,reference:data.reference,status:"Pending",date:new Date().toLocaleString()};
+ // This prototype deliberately does not save passwords or uploaded receipt files.
+ students.unshift(record);persist();f.reset();updateFee();
+ document.getElementById("formMessage").innerHTML='<span class="success">Registration submitted. Your reference is '+record.id+'. Keep it for your records. Approval is pending payment verification.</span>';
+});
+function adminSignIn(){if(document.getElementById("adminPassword").value==="WakeelDemo2026!"){document.getElementById("adminLogin").classList.add("hidden");document.getElementById("adminPanel").classList.remove("hidden");renderStudents()}else document.getElementById("adminMessage").innerHTML='<span class="error">Incorrect demo password.</span>'}
+function adminSignOut(){document.getElementById("adminPanel").classList.add("hidden");document.getElementById("adminLogin").classList.remove("hidden");document.getElementById("adminPassword").value=""}
+function renderStudents(){
+ document.getElementById("studentRows").innerHTML=students.length?students.map((s,i)=>`<tr><td><b>${escapeHTML(s.name)}</b><br>${escapeHTML(s.phone)}<br><small>${escapeHTML(s.email||"")}</small><br><small>${escapeHTML(s.id)} · ${escapeHTML(s.date)}</small></td><td>${escapeHTML(s.course)}</td><td>${naira(s.fee)}</td><td>${escapeHTML(s.paymentMethod)}<br><small>${escapeHTML(s.sender)} ${escapeHTML(s.reference||"")}</small></td><td><span class="status">${escapeHTML(s.status)}</span></td><td><div class="admin-actions"><button class="primary" onclick="setStatus(${i},'Approved')">Approve</button><button class="light" onclick="setStatus(${i},'Rejected')">Reject</button></div></td></tr>`).join(""):'<tr><td colspan="6">No registrations yet.</td></tr>';
+ document.getElementById("priceEditor").innerHTML=courses.map((c,i)=>`<div class="row" style="margin:8px 0"><input value="${escapeHTML(c.name)}" disabled><input type="number" min="0" id="price${i}" value="${c.fee}"></div>`).join("");
+}
+function setStatus(i,status){students[i].status=status;persist();renderStudents()}
+function savePrices(){courses=courses.map((c,i)=>({...c,fee:Math.max(0,Number(document.getElementById("price"+i).value)||0)}));persist();fillSelect();renderStudents();alert("Demo prices saved in this browser.")}
+function exportCSV(){let rows=[["Reference","Name","Phone","Email","Course","Fee","Payment method","Sender","Transaction reference","Status","Date"],...students.map(s=>[s.id,s.name,s.phone,s.email,s.course,s.fee,s.paymentMethod,s.sender,s.reference,s.status,s.date])];let csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="wakeel-ai-academy-registrations.csv";a.click();URL.revokeObjectURL(a.href)}
+function clearDemoData(){if(confirm("Delete all demo registrations from this browser?")){students=[];persist();renderStudents()}}
+document.getElementById("year").textContent=new Date().getFullYear();fillSelect();renderCourses();
+</script>
+</body></html>
